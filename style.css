@@ -1,0 +1,401 @@
+/* --- المتغيرات والألوان الأساسية --- */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --text-color: #212529;
+    --header-footer-bg: #ffffff;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark-mode {
+    --primary-color: #4dabf7;
+    --secondary-color: #adb5bd;
+    --background-color: #121212;
+    --text-color: #e9ecef;
+    --header-footer-bg: #1e1e1e;
+    --border-color: #495057;
+    --success-color: #40c057;
+    --danger-color: #fa5252;
+    --card-bg: #2c2c2c;
+    --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* --- الإعدادات العامة والتجاوب --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-top: 100px; /* مساحة للشريط العلوي */
+    padding-bottom: 60px; /* مساحة للشريط السفلي */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- الشريط العلوي --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--header-footer-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    height: 100px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+header .student-info {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+header .date-display {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* --- مفتاح تبديل الوضع --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+.theme-switch {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 50px;
+}
+.theme-switch input {
+    display:none;
+}
+.slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+}
+.slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 16px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 16px;
+}
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+.slider.round {
+    border-radius: 34px;
+}
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* --- المحتوى الرئيسي --- */
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: var(--card-bg);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s;
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* --- قسم الدروس --- */
+.lesson-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.lesson-content {
+    display: none;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    animation: fadeIn 0.5s;
+}
+
+.lesson-content.active {
+    display: block;
+}
+
+.lesson-content h3 {
+    margin-bottom: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- قسم بنك الأسئلة --- */
+#quiz-container {
+    text-align: center;
+}
+
+.question-block {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    text-align: right;
+}
+
+.question-block.correct {
+    border-color: var(--success-color);
+    background-color: rgba(40, 167, 69, 0.1);
+}
+
+.question-block.incorrect {
+    border-color: var(--danger-color);
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.options label {
+    display: block;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.fill-in-the-blank-input {
+    border: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+#quiz-result {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* --- قسم بطاقات المراجعة --- */
+.flashcards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.flashcard {
+    background-color: transparent;
+    width: 250px;
+    height: 150px;
+    perspective: 1000px; /* Required for 3D effect */
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.flashcard-front {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.5rem;
+}
+
+.flashcard-back {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+/* --- نافذة النتائج المنبثقة --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* مخفية بشكل افتراضي */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    transform: translateY(-50px);
+    animation: slideDown 0.4s forwards;
+}
+
+.modal .close-button {
+    position: absolute;
+    top: 10px;
+    left: 15px; /* ليتناسب مع RTL */
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+#modal-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+#modal-message {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+#modal-score {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* --- الأزرار --- */
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn.nav-btn {
+    background-color: var(--secondary-color);
+}
+
+.btn.nav-btn.active {
+    background-color: var(--primary-color);
+}
+
+/* --- الشريط السفلي --- */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--header-footer-bg);
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+    height: 60px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+footer .reference {
+    font-size: 0.8rem;
+}
+
+/* --- تصميم متجاوب --- */
+@media (max-width: 768px) {
+    body {
+        padding-top: 150px; /* مساحة أكبر للشريط العلوي */
+    }
+    header {
+        flex-direction: column;
+        justify-content: center;
+        height: 150px;
+        gap: 10px;
+        text-align: center;
+    }
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 10px;
+    }
+    .lesson-nav {
+        flex-direction: column;
+    }
+}

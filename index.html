@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الإيمان التعليمي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. الشريط العلوي -->
+    <header>
+        <div class="date-display" id="date-display"></div>
+        <p class="student-info">عمل الطالبة: تالين المالكي | المدرسة: الابتدائية 65 | معلمة المادة: الأستاذة منيرة الدوسري</p>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" />
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. قسم شرح الدروس -->
+        <section id="lessons">
+            <h1>الإيمان</h1>
+            <nav class="lesson-nav" id="lesson-nav">
+                <button class="btn nav-btn active" data-target="lesson1">الدرس الأول</button>
+                <button class="btn nav-btn" data-target="lesson2">الدرس الثاني</button>
+                <button class="btn nav-btn" data-target="lesson3">الدرس الثالث</button>
+                <button class="btn nav-btn" data-target="relation">العلاقة بين الدروس</button>
+            </nav>
+            <div id="lesson-content-container">
+                <div id="lesson1" class="lesson-content active">
+                    <h3>الدرس الأول: الإيمان</h3>
+                    <p>الإيمان هو اعتقاد بالقلب، وقول باللسان، وعمل بالجوارح. يزيد بالطاعة وينقص بالمعصية. يتضمن الإيمان تصديقًا بالله سبحانه وتعالى، والاعتقاد بجميع أركانه الستة. ثماره عديدة منها ولاية الله للمؤمنين والفوز بالجنة. حكم من ينكر أحد أركانه هو الخروج من ملة الإسلام.</p>
+                </div>
+                <div id="lesson2" class="lesson-content">
+                    <h3>الدرس الثاني: شُعَب الإيمان</h3>
+                    <p>شُعَب الإيمان هي خصال الإيمان، وهي إما اعتقادية (شعب القلب)، أو قولية (شعب اللسان)، أو عملية (شعب الجوارح). بين النبي صلى الله عليه و سلم أن الإيمان أكثر من ستين شعبة، والحياء شعبة من الإيمان.</p>
+                </div>
+                <div id="lesson3" class="lesson-content">
+                    <h3>الدرس الثالث: نواقض الإيمان ومنقصاته</h3>
+                    <p>نواقض الإيمان تبطل الإيمان وتخرج صاحبه من الإسلام (مثل الشرك الأكبر). أما منقصات الإيمان فتقلل من الإيمان لكن لا تخرجه من الإسلام (مثل الشرك الأصغر والبدع).</p>
+                </div>
+                <div id="relation" class="lesson-content">
+                    <h3>العلاقة بين الدروس</h3>
+                    <p>الدروس الثلاثة تشكل منظومة متكاملة لفهم "الإيمان". الدرس الأول يعرّف حقيقة الإيمان وأركانه الأساسية. الدرس الثاني يفصّل هذه الحقيقة بذكر أن الإيمان ليس مجرد اعتقاد بل له "شُعب" قولية وفعلية. الدرس الثالث يوضح ما يهدد هذا الإيمان، سواء بإبطاله بالكلية (النواقض) أو إضعافه (المنقصات). فالعلاقة هي بين التأسيس (الدرس الأول)، والتفصيل (الدرس الثاني)، والحماية (الدرس الثالث).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم بطاقات المراجعة الجديد -->
+        <section id="flashcards">
+            <h2>بطاقات المراجعة</h2>
+            <div class="flashcards-container">
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">الإيمان</div>
+                        <div class="flashcard-back">اعتقاد بالقلب، وقول باللسان، وعمل بالجوارح.</div>
+                    </div>
+                </div>
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">شُعَب الإيمان</div>
+                        <div class="flashcard-back">خصال الإيمان الاعتقادية والقولية والعملية.</div>
+                    </div>
+                </div>
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">نواقض الإيمان</div>
+                        <div class="flashcard-back">تبطل الإيمان وتخرج صاحبها من الإسلام.</div>
+                    </div>
+                </div>
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">منقصات الإيمان</div>
+                        <div class="flashcard-back">تقلل من الإيمان لكن لا تخرج من الإسلام.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم بنك الأسئلة -->
+        <section id="quiz">
+            <h2>بنك الأسئلة</h2>
+            <div id="quiz-container">
+                <button id="start-quiz-btn" class="btn">ابدأ اختباراً جديداً</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. الشريط السفلي -->
+    <footer>
+        <p class="reference">المرجع: كتاب الدراسات الإسلامية - الصف السادس الابتدائي (التوحيد)</p>
+        <button id="whatsapp-share-btn" class="btn">مشاركة عبر واتساب</button>
+    </footer>
+
+    <!-- هيكل النافذة المنبثقة -->
+    <div id="result-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="close-button">&times;</button>
+            <div id="modal-icon"></div>
+            <h3 id="modal-score"></h3>
+            <p id="modal-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
